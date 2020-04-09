@@ -1,1 +1,1 @@
-Welcome to the simple-inventory wiki!
+This wiki contains the documentation for use of the Simple Inventory program. Refer to the [README](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/README.md) and [INSTALL](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/INSTALL.md) documents for an overview of the system or information on installing. 
