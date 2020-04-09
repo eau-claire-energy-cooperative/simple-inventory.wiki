@@ -60,7 +60,7 @@ Controls which fields are displayed on the different tiles within the Computer D
 
 ## LDAP Settings
 
-LDAP settings allow connection to an Active Directory system. This can be used for authentication (see above) or to compare the Inventory database with AD to find missing/old computers. 
+LDAP settings allow connection to an Active Directory system. This can be used for authentication (see above) or to [compare the Inventory database with AD](Active-Directory-Sync) to find missing/old computers. 
 
 __LDAP Host and LDAP Port__
 
