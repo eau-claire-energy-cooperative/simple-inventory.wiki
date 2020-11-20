@@ -1,4 +1,4 @@
-The Settings page has several areas where you can tweak the functionality of the web interface. Do note that all of these values are encrypted at rest in the database. The encryption key is set in the [boostrap.php](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/www/app/Config/bootstrap.php) file as indicated in the [INSTALL.md](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/INSTALL.md) document. 
+The Settings page has several areas where you can tweak the functionality of the web interface. Do note that by default all of these values are __not__ encrypted at rest in the database. You can set an encryption key to have them encrypted at rest using the [instructions for settings encryption](https://github.com/eau-claire-energy-cooperative/simple-inventory/wiki/Encrypting-Settings). It is best practice to do this after install. 
 
 ## General
 
