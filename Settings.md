@@ -31,6 +31,10 @@ When the value is set to True the process will work as follows:
 2. Computer and it's information are all automatically allowed to be added
 3. Admin users are emailed with a notification about the new computer with a link to it's information in the web interface.
 
+__Inventory List Fields To Display__
+
+Controls which fields are displayed in the table on the main inventory list page. All of the fields shown are collected, or can be collected, by the updater script. Highlighted fields will be displayed while the others are hidden. The table can get rather large when too many fields are displayed so best practice is to select those which help identify systems quickly in a list or during a sort. 
+
 ## Computer Detail Page
 These settings control information on the Computer Detail page for individual computers in the inventory. 
 
