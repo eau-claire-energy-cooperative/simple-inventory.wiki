@@ -1,0 +1,1 @@
+The inventory system allows categorizing devices by their type. Different types can include different types of attributes and allow for more streamlined groupings. By default the __Computer__ device types will be created. This is the reference type and is typically what is used when adding Windows based computers using the Updater PowerShell script. 
