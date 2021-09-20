@@ -58,9 +58,6 @@ __Admin Password__
 
 _Note: Only applicable if Show Computer Commands is set to true._ The password of a domain administrator account. 
 
-__Fields To Display__
-
-Controls which fields are displayed on the different tiles within the Computer Detail page. All of the fields shown are collected, or can be collected, by the updater script. Highlighted fields will be displayed while the others are hidden. 
 
 ## LDAP Settings
 
