@@ -1,0 +1,1 @@
+How to install the updater script and have it run via group policy. 
