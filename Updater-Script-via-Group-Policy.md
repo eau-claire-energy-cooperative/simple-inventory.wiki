@@ -14,6 +14,8 @@ In order to be accessible across the domain, at login, the script will need to b
 
 Next, open the Group Policy Management MMC. You can add the script to an existing GPO if you are running other scripts at login but here we'll create a new one. Under the Group Policy Objects node, right-click and create a new GPO. Name it whatever you'd like to sound descriptive. Right-click the new GPO and edit it. The settings for a login script are under _User Configuration\Policies\Windows Settings\Scripts_. Find this and double click _Logon_. 
 
+![GPO Settings Location](https://raw.githubusercontent.com/wiki/eau-claire-energy-cooperative/simple-inventory/images/gpo1.png)
+
 In the PowerShell Scripts tab click add and then browse for the script. In the Nav bar type `\\domainname\netlogon` to quickly get to the NETLOGON directory and select `inventory_updater.ps1`. The script will also need some parameters to run. At the minimum it will need the URL of the Simple Inventory site, and the API Auth Key that you've set in the settings. An example parameter list would be: 
 
 ```
