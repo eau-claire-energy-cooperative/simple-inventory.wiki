@@ -16,9 +16,9 @@ __Computer Ignore List__
 
 Sometimes there are computers on the network that users log in to, but you don't want to show up in the Inventory system. This setting allows you to specify these machines, by machine name, and they won't be added to the database. Multiple computers can be listed with a comma in between each name. 
 
-__Enable Computer Auto Add__
+__Allow Device Auto Add__
 
-This controls if new computers should be automatically added to the Inventory system or if their attempts to update information should be rejected until an admin user adds them manually. When set to False (default) the process will work as follows: 
+This controls if new computers should be automatically added to the Inventory system via the updater script; or if their attempts to update information should be rejected until an admin user adds them manually. When set to False (default) the process will work as follows: 
 
 1. Updater script attempts to add new computer to database
 2. Computer is rejected
@@ -40,23 +40,7 @@ These settings control information on the Computer Detail page for individual co
 
 __Show Computer Commands__
 
-This controls whether additional commands should be shown in the Current Status area. If a computer is currently online (checked via ICMP Ping) then you can use these commands to remotely Shutdown or Reboot the computer. Note that these only work if the proper Admin properties have been setup below. 
-
-__DNS Search Domain__
-
-The DNS suffix of your domain, usually your domain.LOCAL. This is used to construct a DNS name to be used for ICMP Ping requests to check if a computer is currently running. 
-
-__Shutdown Computer Message__
-
-_Note: Only applicable if Show Computer Commands is set to true._ The message that will be shown if initiating a Shutdown command. 
-
-__Admin Account__
-
-_Note: Only applicable if Show Computer Commands is set to true._ The name of a domain administrator account. 
-
-__Admin Password__
-
-_Note: Only applicable if Show Computer Commands is set to true._ The password of a domain administrator account. 
+This controls whether additional commands should be shown in the Current Status area. 
 
 
 ## LDAP Settings
