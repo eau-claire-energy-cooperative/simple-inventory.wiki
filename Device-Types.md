@@ -14,7 +14,7 @@ The name of this type as you want it to appear throughout the site.
 
 ### Icon
 
-The icon associated with this device type. This will be shown throughout the site and is specified by using the [font awesome](https://fontawesome.com/v5.15/icons?d=gallery&p=2) CSS class name. The default icon is a desktop computer using the class `fa-desktop`. 
+The icon associated with this device type. This will be shown throughout the site and is specified by using the [Material Icons](https://fonts.google.com/icons) CSS class name. The default icon is a desktop computer using the class `desktop_windows`. 
 
 ### Attributes Allowed 
 
