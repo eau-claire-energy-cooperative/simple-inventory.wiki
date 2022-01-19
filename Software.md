@@ -16,9 +16,22 @@ A use case for this might be watching an older version of an application that is
 
 ## Lifecycles
 
-Many applications have some type of lifecycle. This lifecycle includes new versions, and perhaps even planned deprecation. For many applications this lifecycle is handled automatically; browsers will generally keep themselves up to date. For other applications however this is a more manual process due to organization requirements or complex pre-requisites. 
+Many applications have some type of lifecycle. This lifecycle includes new versions, and perhaps even planned deprecation. For many applications the lifecycle is handled automatically; browsers will generally keep themselves up to date. For other applications however this is a more manual process due to software with no auto update feature, organization requirements or complex pre-requisites.
 
-Defining a Lifecycle for a particular software version allows better tracking of what devices are using it, when it should be updated, and how it should be updated. Using cron syntax an update check date can be calculated. This allows for some reminders on if a vendor should be contacted or downtime scheduled for a particular application. Notes can also be made about update procedures, links, or other issues that should be known. 
+Defining a Lifecycle for a particular software version allows better tracking of what devices are using it, when it should be updated, and how it should be updated. Using cron syntax an update check date can be calculated. This allows for some reminders on if a vendor should be contacted or downtime scheduled for a particular application. Notes can also be made about update procedures, links, or other issues that should be known. _Do note that once assigned to a lifecycle, an application cannot be deleted from the system._
+
+### Managing a Lifecycle
+
+A software lifecycle needs a few things when setup. The application to be assigned to the lifecycle, a schedule of when it should be updated, and when the last update was performed. The schedule is used to show which applications should be updated, or at the very least checked for updates. 
+
+When an update is needed there are a few outcomes. 
+
+1. There is no update necessary - no new version exists or cannot be upgraded for some other reason. If this is the case the green "Update Last Check Date" button can be used to update the last checked date so that the schedule will reset. 
+2. There is an update to the software. Devices on the older version can be updated according to their instructions. 
+
+When performing an update there are two options. You can create a new Application for the new version and then assign devices as the update is rolled out. This is useful for updates that are performed over a long period of time. Once fully completed you can Edit the Lifecycle to assign the new Application as the current one for Lifecycle management. If you can update all the devices in a short amount of time you can update to the new version within the Lifecycle info window and hit "Mark Upgraded". This will automatically update all attached devices to the new version. This quicker update method only works if an application doesn't already exist in the database on the upgraded version. 
+
+The method you choose depends a lot on how you are managing applications, and what your plans are for upgrade rollouts. 
 
 ## Licensing
 
