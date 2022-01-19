@@ -14,7 +14,7 @@ The name of this type as you want it to appear throughout the site.
 
 ### Icon
 
-The icon associated with this device type. This will be shown throughout the site and is specified by using the [Material Icons](https://fonts.google.com/icons) CSS class name. The default icon is a desktop computer using the class `desktop_windows`. 
+The icon associated with this device type. This will be shown throughout the site and is specified by using the [Material Design Icons](https://materialdesignicons.com/) CSS class name. The default icon is a generic device icon using the class `devices`. 
 
 ### Attributes Allowed 
 
