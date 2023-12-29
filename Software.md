@@ -35,4 +35,10 @@ The method you choose depends a lot on how you are managing applications, and wh
 
 ## Licensing
 
-Compared to the other two areas Licensing is pretty straightforward. Here you can record licenses for specific applications and assign them to devices. The license will show up on the information page for the device, and can be reassigned if needed. Devices that have licenses applied to them will not be allowed to be decommissioned or deleted until the license is re-assigned. Licenses can be set to UNUSED as well. 
+Compared to the above areas Licensing is pretty straightforward. Here you can record licenses for specific applications and assign them to devices. The license will show up on the information page for the device, and can be reassigned if needed. Devices that have licenses applied to them will not be allowed to be decommissioned or deleted until the license is re-assigned. Licenses can be set to UNUSED as well. 
+
+## Operating Systems
+
+The Operating Systems page shows a list of any OS listed in the _Operating System_ device field for any device. Each system in the list will show the total for devices that are reporting that OS. Optionally you can set an End Of Life Date for each Operating System. These dates can be either the manufacturers EOL date, or perhaps a date custom set by you to phase out this system. 
+
+The EOL date will not trigger any notifications but will color code the OS as the date approaches. A yellow warning label will appear if the operating system will reach the EOL date within the year. A red label will appear if the date for this OS has passed. 
