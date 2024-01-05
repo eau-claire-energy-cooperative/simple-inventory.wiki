@@ -1,4 +1,4 @@
-Equipment checkout is an optional feature that can help track devices which are not permanently assigned to a person or location. A good use case for this feature are things like a projector, shared laptop, or other device which is used infrequently and it's usage is controlled through request system. For devices that need to be scheduled very frequently or are left in a common area to be taken as needed a different system is more appropriate. 
+Device checkout is an optional feature that can help track devices which are not permanently assigned to a person or location. A good use case for this feature are things like a projector, shared laptop, or other device which is used infrequently and it's usage is controlled through request system. For devices that need to be scheduled very frequently or are left in a common area to be taken as needed a different system is more appropriate. 
 
 ## Setup
 
