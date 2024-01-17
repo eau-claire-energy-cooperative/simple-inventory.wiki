@@ -1,4 +1,4 @@
-Device checkout is an optional feature that can help track devices which are not permanently assigned to a person or location. A good use case for this feature are things like a projector, shared laptop, or other device which is used infrequently and it's usage is controlled through request system. For devices that need to be scheduled very frequently or are left in a common area to be taken as needed a different system is more appropriate. 
+Device checkout is an optional feature that can help track devices which are not permanently assigned to a person or location. A good use case for this feature are things like a projector, shared laptop, or other device which is used infrequently and it's usage is controlled by request. For devices that need to be scheduled very frequently or are left in a common area to be taken as needed a different system is more appropriate. 
 
 ## Setup
 
@@ -23,9 +23,13 @@ The Checkout request page can be accessed without a login by visiting the `/inve
 
 Rather than list individual devices the system will list only the types of devices available for checkout. When approving devices ([below](#approval)) the availability of all devices within this type is checked for availability based on other checkout requests. 
 
+![alt text](https://github.com/eau-claire-energy-cooperative/simple-inventory/raw/master/screenshots/Device_Checkout_Request_Screen.PNG "Checkout Request")
+
 ## Request Approval
 
 When a request is submitted an email is sent to all Admins to review the request. These can be accessed through the __Device Checkout/Checkout Requests__ page from the left hand menu. A list of all requests is shown, with new requests at the top. 
+
+![alt text](https://github.com/eau-claire-energy-cooperative/simple-inventory/raw/master/screenshots/Device_Checkout_Screen.PNG "Checkout Request Approval")
 
 ### Approval
 
