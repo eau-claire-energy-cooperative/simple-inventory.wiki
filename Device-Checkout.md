@@ -25,7 +25,7 @@ Rather than list individual devices the system will list only the types of devic
 
 ## Request Approval
 
-When a request is submitted an email is sent to all Admins to review the request. These can be accessed through the __Device Checkout/Checkout Requests __page from the left hand menu. A list of all requests is shown, with new requests at the top. 
+When a request is submitted an email is sent to all Admins to review the request. These can be accessed through the __Device Checkout/Checkout Requests__ page from the left hand menu. A list of all requests is shown, with new requests at the top. 
 
 ### Approval
 
@@ -51,9 +51,9 @@ To check in a device click the __Check In Device__ button on the active request.
 
 ## Request Expiration 
 
-Setting up the Purge Checkout Requests Scheduled Task will get rid of expired requests. It is recommended to set this up to run once a month at minimum. When run the following criteria are used to decide if a request should be removed. 
+Setting up the Purge Checkout Requests Scheduled Task will get rid of expired requests as well as notify of checked out equipment past check-in. It is recommended to set this up to run once a week at minimum. If you have a lot of tightly scheduled equipment where a missed check in creates disruption then once a day is better. When run the following criteria are used to decide if a request should be removed. 
 
 1. Have the check out and check in dates already happened?
 2. Is the request inactive? This means equipment has been returned or the request was denied.
 
-If these criteria have been met the request will be purged from the database.
+If these criteria have been met the request will be purged from the database. If a request is active but past the check in date an email will be sent to notify admins of the missed check in. 
