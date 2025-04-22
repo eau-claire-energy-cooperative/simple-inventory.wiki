@@ -1,8 +1,8 @@
-The inventory system allows categorizing devices by their type. Different types can include different types of attributes and allow for more streamlined groupings. By default the __Computer__ device types will be created. This is the reference type and is typically what is used when adding Windows based computers using the Updater PowerShell script. 
+The inventory system allows categorizing devices by their type. Different types can include different types of attributes and allow for more streamlined groupings. By default the __Computer__ device type will be created. This is the reference type and is typically what is used when adding Windows based computers using the Updater PowerShell script. 
 
 ## Managing Device Types
 
-Under the __Manage__ menu you can view the currently defined device types. In this list you'll see the number of data attributes this type has as well as how many assets are currently assigned to this type. The _slug_ attribute is value you'd use when specifying this device type using the API. 
+Under the __Devices__ menu you can view the currently defined device types. In this list you'll see the number of data attributes this type has as well as how many assets are currently assigned to this type. The _slug_ attribute is the value you'd use when specifying this device type using the API. 
 
 ## Device Type Settings
 
