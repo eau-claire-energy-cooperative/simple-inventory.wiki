@@ -27,13 +27,13 @@ Rather than list individual devices the system will list only the types of devic
 
 ## Request Approval
 
-When a request is submitted an email is sent to all Admins to review the request. These can be accessed through the __Device Checkout/Checkout Requests__ page from the left hand menu. A list of all requests is shown, with new requests at the top. 
+When a request is submitted an email is sent to all Admins to review the request. New requests are available on the [Dashboard](Dashboard) or can be accessed through the __Device Checkout/Checkout Requests__ page from the left hand menu. A list of all requests is shown, with new requests at the top. 
 
 ![alt text](https://github.com/eau-claire-energy-cooperative/simple-inventory/raw/master/screenshots/Device_Checkout_Screen.PNG "Checkout Request Approval")
 
 ### Approval
 
-Clicking the thumbs up icon will approve the request. This will attempt to look at all devices of the desired type and see if any are available within the time period given. If all allowed devices for the requested type are already mapped to checkout requests the approval will fail. If the approval succeeds the following things will happen:
+Clicking the thumbs up icon will approve the request. This will attempt to look at all devices of the desired type and see if any are available within the time period given. If all allowed devices of the requested type are already mapped to checkout requests the approval will fail. If the approval succeeds the following things will happen:
 
 * The status will change to Approved
 * The user will receive an email regarding their request approval
@@ -52,6 +52,8 @@ When a device is ready to be checked out click the blue __Check Out Device__ but
 ### Check In
 
 To check in a device click the __Check In Device__ button on the active request. This reverts the checkout action and makes the device available again for other requests. 
+
+A device that is checked out can have it's request extended. This only works if no other request has this device requested between the new check-in date. Downstream requests that use this same device are not adjusted so only use this feature if you're sure there are not overlaps that will cause problems. 
 
 ## Request Expiration 
 
