@@ -35,8 +35,12 @@ __Inventory List Fields To Display__
 
 Controls which fields are displayed in the table on the main inventory list page. All of the fields shown are collected, or can be collected, by the updater script. Highlighted fields will be displayed while the others are hidden. The table can get rather large when too many fields are displayed so best practice is to select those which help identify systems quickly in a list or during a sort. 
 
-## Computer Detail Page
-These settings control information on the Computer Detail page for individual computers in the inventory. 
+### Device Checkout
+
+Control if the [Device Checkout](Device-Checkout) feature is enabled. Setting this to _yes_ will turn on the menu item and activate the checkout request page at `/inventory/checkout`. The location for checked out devices can also be set here. Devices are moved to this location when checked out, and moved back to their original location when checked back in. 
+
+## Device Detail Page
+These settings control information on the Detail page for individual devices in the inventory. 
 
 __Show Computer Commands__
 
