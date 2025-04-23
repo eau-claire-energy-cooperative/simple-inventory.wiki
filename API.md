@@ -11,9 +11,135 @@ Data is sent and returned to the API in Javascript Object Notation (JSON). The h
 
 ## Endpoints
 
+## Log `/api/add_log`
+
+__/api/add_log [POST]__
+
+Adds an entry to the system's log, viewable on the logs page in the web interface. 
+
+__Example__
+```
+curl http://localhost/inventory/api/add_log -d '{"date": "YYYY-MM-DD HH:mm:ss", "logger": "Component Name", "message":"log this message", "level": "INFO|WARNING|ERROR"}' -X POST -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+}
+```
+
+## Applications `/api/applications`
+
+__/api/applictions [GET]__
+
+Get a list of applications assigned to a specific device. 
+
+__Example__
+```
+curl http://localhost/inventory/api/applications?id=XX -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": [
+  {
+    "id": 3119,
+    "name": "Teams Machine-Wide Installer",
+    "version": "1.6.0.111666"
+  }
+  ]
+}
+```
+
+__/api/applications [DELETE]__
+
+Deletes all applications belonging to a specific device. Useful when you want to re-populate a device's application list using the POST method. 
+
+__Example__
+```
+curl http://localhost/inventory/api/applications -d '{"id": XX}' -X DELETE -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": "Applications deleted for computer id XX"
+}
+```
+__/api/applications [POST]__
+
+Attaches one, or more, applications to a specific device. If the application does not exist in the database with the version given, it is added. The response contains the result of attempting to add each application, in the order they were sent. Each application needs the following attributes:
+
+* Application - the name of the application
+* Version - it's current version
+
+__Example__
+```
+curl http://localhost/inventory/api/applications -d '{"id": XX, "applications": [{"application": "App Name", "version": "1.0"]}}' -X POST -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": [
+  {
+    "type": "success",
+    "message": "Application added for computer id XX"
+  }
+  ]
+}
+```
+
+### Device Type /api/device_type
+
+__/api/device_type/ [GET]__
+
+Returns a list of all device types and their settings values. 
+
+__Example__
+
+```
+curl http://localhost/inventory/api/device_type -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type":"success",
+  "result": [
+  {
+    "id":"1",
+    "name":"Computer",
+    "slug": "computer",
+    "icon":"desktop-classic",
+    "attributes":"CurrentUser, SerialNumber,Manufacturer,Model,OS,CPU,Memory,DriveSpace,IPAddress",
+    "check_running":"true",
+    "allow_decom":"true",
+    "exclude_ad_sync":"false"
+  }
+  ]
+}
+
+```
+
+### Disk `/api/disk`
+
+__/api/disk/ [GET]__
+
+Retrieve the disk information for a specific device. Not that disk space sizes are in bytes. 
+
+__Example__
+```
+curl http://localhost/inventory/api/disk?comp_id=XX -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type":"success",
+  "result":[
+  {
+    "id":447,
+    "comp_id": XX,
+    "label": "C:",
+    "total_space": 964328796,
+    "space_free": 836545820,
+    "type": "Local"
+  }
+  ]
+}
+```
+
 ### Inventory `/api/inventory`
 
-__/api/inventory/ [GET] __
+__/api/inventory/ [GET]__
 
 Checks if a given device exists by passing in the name of the device. Attributes returned will be specific to the type of the device. 
 
@@ -47,10 +173,10 @@ Updates a given device, identified with it's ID, with the sent attributes. Only 
 
 __Example__
 ```
-curl http://localhost/inventory/api/inventory/update -d '{"id": 222, "SerialNumber":"xxxxx", "Model": "Model Name"}' -X PUT -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+curl http://localhost/inventory/api/inventory -d '{"id": 222, "SerialNumber":"xxxxx", "Model": "Model Name"}' -X PUT -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
 
 {
-  "result": "success",
+  "type": "success",
   "message": "computer DEVICE NAME has been updated"
 }
 ```
@@ -64,16 +190,3 @@ Similar to the PUT method above, but adds a new device to the database. This wil
 * Device Location
 
 To get the device location identifier use the `/api/location/` endpoint below. 
-
-### Device Type /api/device_type
-
-__/api/device_type/ [GET]__
-
-Returns a list of all device types and their settings values. 
-
-__Example__
-
-```
-curl http://localhost/inventory/api/device_type -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
-
-```
