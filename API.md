@@ -9,7 +9,7 @@ Data is sent and returned to the API in Javascript Object Notation (JSON). The h
 
 ## Endpoints
 
-## Log `/api/add_log`
+### Log `/api/add_log`
 
 __/api/add_log [POST]__
 
