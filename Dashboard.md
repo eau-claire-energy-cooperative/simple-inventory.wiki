@@ -1,5 +1,3 @@
-__This is a feature currently in testing. It will be available in Version 7.0 and above__
-
 The default landing page of the inventory system is the Dashboard. This displays some summary information and historical information about the system. 
 
 ## Totals
