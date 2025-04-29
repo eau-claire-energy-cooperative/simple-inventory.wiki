@@ -169,7 +169,7 @@ curl http://localhost/inventory/api/inventory?computer=DEVICENAME -X GET -H "X-A
 
 __/api/inventory/ [PUT]__
 
-Updates a given device, identified with it's ID, with the sent attributes. Only attributes sent are update, and only attributes which match the allowed attributes for a given device type are set. For example, sending the Serial Number for a device type that doesn't have that attribute allowed will simply discard it. For a list of valid attributes use the `/api/inventory/exists` call above. 
+Updates a given device, identified with it's ID, with the sent attributes. Only attributes sent are updated, and only attributes which match the allowed attributes for a given device type are set. For example, sending the Serial Number for a device type that doesn't have that attribute allowed will simply discard it. For a list of valid attributes use the `/api/inventory/exists` call above. 
 
 __Example__
 ```
@@ -189,4 +189,136 @@ Similar to the PUT method above, but adds a new device to the database. This wil
 * Device Name
 * Device Location
 
-To get the device location identifier use the `/api/location/` endpoint below. 
+If successful the device ID and location for the new device are returned. The location is set by first trying to auto group the device based on the location rules. If no matching location is found it is put into the default location. 
+
+```
+curl http://localhost/inventory/api/inventory -d '{"DeviceType": "office", "ComputerName":"xxxxx"}' -X POST -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "message": "computer DEVICE NAME added to the database"
+  "result": {
+    "id": 22,
+    "location": "Office"
+  }
+}
+```
+
+### Location `/api/location`
+
+__/api/location/ [GET]__
+
+The location request only responds to GET requests, but in two different formats. Including the query parameter `default=true` will return the default location. Omitting the parameter will return all locations. 
+
+```
+curl http://localhost/inventory/api/location?default=true -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": {
+    "id": 9,
+    "location": "Office",
+    "auto_regex": null,
+    "is_default": "true"
+  }
+}
+```
+
+### Send Email `/api/send_email`
+
+__/api/send_email/ [POST]__
+
+Adds an email message to the outbound queue. This will be sent to all users when the queue is next processed. 
+
+```
+curl http://localhost/inventory/api/send_email -d '{"subject": "Email Message", "message": "message content"}' -X POST -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "message": "sending email Email Message"
+}
+```
+
+## Services `/api/services`
+
+__/api/services [GET]__
+
+Get a list of services assigned to a specific device.
+
+__Example__
+```
+curl http://localhost/inventory/api/services?id=XX -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": [
+    {
+      "id": 16872532,
+      "comp_id": 309,
+      "name": "Background Tasks Infrastructure Service",
+      "startmode": "Manual",
+      "status": "Stopped"
+    }
+   ]
+}
+```
+
+__/api/services [DELETE]__
+
+Deletes all services belonging to a specific device. Useful when you want to re-populate a device's service list using the POST method. 
+
+__Example__
+```
+curl http://localhost/inventory/api/services -d '{"id": XX}' -X DELETE -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": "Services deleted for computer id XX"
+}
+```
+
+__/api/services [POST]__
+
+Attaches one, or more, services to a specific device. The response contains the result of attempting to add each service, in the order they were sent. Each service needs the following attributes:
+
+* Name - the name of the service
+* Mode - Manual, Automatic, Disabled
+* Status - Running, Stopped, etc
+
+__Example__
+```
+curl http://localhost/inventory/api/services -d '{"id": XX, "services": [{"name": "Service Name", "mode": "Automatic", "status": "Running"]}}' -X POST -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": [
+  {
+    "type": "success",
+    "message": "Service added for computer id XX"
+  }
+  ]
+}
+```
+
+__/api/services [PUT]__
+
+Same as the POST request but will updating an existing service by name. Only the mode and status will be updated. 
+
+* Name - the name of the service
+* Mode - Manual, Automatic, Disabled
+* Status - Running, Stopped, etc
+
+__Example__
+```
+curl http://localhost/inventory/api/services -d '{"id": XX, "services": [{"name": "Service Name", "mode": "Automatic", "status": "Running"]}}' -X PUT -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": [
+  {
+    "type": "success",
+    "message": "Service Service Name updated for computer id XX"
+  }
+  ]
+}
+```
