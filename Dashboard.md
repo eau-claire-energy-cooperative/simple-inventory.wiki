@@ -15,6 +15,10 @@ Across the top of the page are a series of totals. Each of these can be clicked 
 
 __If__ there is a new, or expired, [checkout request](Device-Checkout) in the queue it will be shown next. This is conditional and if you're not using the device checkout feature it won't be active at all. 
 
+## Expiring Licenses
+
+Next is a section to list any licenses that are expired, or due for renewal. The renewal reminder is based on the date set within the [licenses area](Licenses). This display is conditional if license expiration dates assigned and any fall within the criteria. 
+
 ## Recent Activity
 
 The system logs a lot of different activities. A detailed list of these can be found in the __Tools->Logs__ area. The recent activity table displays activity associated with users within the web application. These are shown chronologically so a timeline can be seen of when devices were created, modified, or removed; and most importantly by whom. Activities that show up here include: 
