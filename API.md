@@ -1,5 +1,3 @@
-__This version refers to changes pending in version 7.0 and newer__
-
 The Simple Inventory system uses a REST Application Programming Interface for sending data from the PowerShell Updater script to the web interface. This API can be utilized by other programs wishing to get information out of the system, or insert information in to the system. 
 
 ## Using the API
@@ -28,7 +26,7 @@ curl http://localhost/inventory/api/add_log -d '{"date": "YYYY-MM-DD HH:mm:ss", 
 
 ## Applications `/api/applications`
 
-__/api/applictions [GET]__
+__/api/applications [GET]__
 
 Get a list of applications assigned to a specific device. 
 
@@ -320,5 +318,24 @@ curl http://localhost/inventory/api/services -d '{"id": XX, "services": [{"name"
     "message": "Service Service Name updated for computer id XX"
   }
   ]
+}
+```
+
+### Settings `/api/settings`
+
+__/api/send_email/ [GET]__
+
+Retrieves current settings as key/value pairs. 
+
+```
+curl http://localhost/inventory/api/settings -X GET -H "X-Auth-Key: auth_key" -H "Content-Type: application/json"
+
+{
+  "type": "success",
+  "result": {
+    "api_auth_key": "AAAAA",
+    "auth_type": "ldap",
+     ......
+   }
 }
 ```
