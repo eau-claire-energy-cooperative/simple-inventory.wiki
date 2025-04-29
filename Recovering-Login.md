@@ -4,7 +4,7 @@ To reset the authentication type back to local and reset the user passwords to a
 
 ```
 
-/path/to/inventory/app/Console/cake -app /path/to/inventory/app AuthenticationReset
+/path/to/inventory/bin/cake authentication_reset
 
 ```
 
