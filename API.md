@@ -24,7 +24,7 @@ curl http://localhost/inventory/api/add_log -d '{"date": "YYYY-MM-DD HH:mm:ss", 
 }
 ```
 
-## Applications `/api/applications`
+### Applications `/api/applications`
 
 __/api/applications [GET]__
 
@@ -237,7 +237,7 @@ curl http://localhost/inventory/api/send_email -d '{"subject": "Email Message", 
 }
 ```
 
-## Services `/api/services`
+### Services `/api/services`
 
 __/api/services [GET]__
 
