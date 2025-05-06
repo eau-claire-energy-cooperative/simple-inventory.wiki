@@ -1,10 +1,25 @@
-The easiest way to make sure that updated information is always available for Windows PCs is to use the [PowerShell Updater Script](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/updater/inventory_updater.ps1). This script collects various information about the workstation and uploads it to the site. While it can be run manually, best practice is to set it up to run on each computer login for the workstations in your organization. This guide will attempt to explain how to setup the script as part of Group Policy on a Windows Domain. It is assumed that basic knowledge of your domain and how to setup group policy is known. You will need to be an Administrator on your system, or at least have privileges to create and edit Group Policies. 
+The update_inventory.ps1 script actually pulls the information from the computer and sends it to the inventory site via a REST API. The easiest way to make sure that updated information is always available for Windows PCs is to use set up the script to run at login for the workstations in your organization. 
 
-### Download The Script
+## Usage
 
-Before starting, log in to the Active Directory server in your domain. 
+You can download the script [from source](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/updater/inventory_updater.ps1) or on your installation it is available from the _Tools->Downloads_ area of the site. Name this script `inventory_updater.ps1` and put it somewhere on the Desktop of your Active Directory Server. 
 
-You can download the script [from source](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/updater/inventory_updater.ps1) or on your locally running installation it is available from the Downloads area of the site. Name this script `inventory_updater.ps1` and put it somewhere on the Desktop of your Active Directory Server. 
+At default the script takes 2 parameters; the URL of the inventory site and the API authentication key. The authentication key is set on the settings pages and is "pass" by default (please change it!). There are other parameters to turn off various functions if you don't need them. 
+
+```
+# quick start, only url and apiauthkey are required, services and programs will be grabbed by default
+inventory_updater.ps1 -Url http://localhost/inventory -ApiAuthKey key
+
+# run with full options to turn off other features or enable debug
+inventory_updater.ps1 -Url http://localhost/inventory -ApiAuthKey key -CheckApplications "False" -CheckServices "False" -DebugLog $True
+
+```
+
+## Adding to GPO
+
+This section will explain how to setup the script as part of Group Policy on a Windows Domain. It is assumed that basic knowledge of your domain and how to setup group policy is known. You will need to be an Administrator on your system, or at least have privileges to create and edit Group Policies. 
+
+Before starting, making sure you have the `inventory_updater.ps1` script downloaded per the instructions above. Next, log in to an Active Directory server in your domain. 
 
 ### Stage The Script
 
