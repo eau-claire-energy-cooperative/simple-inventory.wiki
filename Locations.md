@@ -10,9 +10,22 @@ If utilizing the [Device Checkout](DeviceCheckout) feature you must specify a ch
 
 ## Auto Location
 
-The auto location feature is a way to automatically set devices into specific locations via a combination of [regular expressions](https://en.wikipedia.org/wiki/Regular_expression). Auto location works in conjunction with the device name to try and place a device into the correct location when it is added automatically via the [REST API](API). Trying to select a location automatically only happens when the device is created, and only if using the Auto Add feature in the settings. If you manually move a device to other locations this will not be changed later. 
+The auto location feature is a way to automatically set devices into specific locations. It can do this in two different ways: 
 
-### Setup
+1. Utilizing LDAP to check the Location field for the device (for Windows devices)
+2. Parsing the device name for a matching [regular expression](https://en.wikipedia.org/wiki/Regular_expression)
+
+These methods can be used separately, or in combination. If used together LDAP is checked first, and then the regular expressions. Trying to select a location automatically only happens when the device is created, and only if using the Auto Add feature in the settings. If you manually move a device to other locations this will not be changed later. 
+
+### LDAP
+
+For LDAP matching to work you must first have a working LDAP connection with a Computer Search Base setup in the [Settings](Settings). When a device is added via the [REST API](API), and Auto Add is enabled, it will search LDAP for the device based on the device name. If a match if found and the location field is filled in within LDAP it will try and match this location to a valid Inventory location. 
+
+It's important to note that the LDAP value must match a location already set up within the inventory system. If not match is found Auto Location will attempt to match based on a regular expression next. Below is a screenshot of where to set locations within Active Directory. 
+
+![alt text](https://github.com/eau-claire-energy-cooperative/simple-inventory/raw/master/screenshots/LDAP_Location.png "Setup LDAP Location")
+
+### Regular Expression Matching
 
 Within the edit page of each location you can specify a regular expression that will be used to try and match on the device name. When a device is added via the Auto Add feature the first matched regular expression will associate with that location. Imagine an example where you're adding a computer named __NY-WAREHOUSE-01__. This device is in the New York location and located within the Warehouse. In the inventory system you have the following locations setup, each with a different auto location expression:
 
@@ -28,4 +41,4 @@ When the device is added it will match with the expression associated with the N
 
 ### Default Location
 
-The default location is the fallback location for any device that is not explicitly given a location, or fails to find one using the Auto Location feature. In the example above the Unknown location is the default location. If no expression matches, or there are none set, the default location is where devices will be added. 
+The default location is the fallback location for any device that is not explicitly given a location, or fails to find one using the Auto Location feature. A default location must be set or devices will not Auto Add as there is no fallback. 
