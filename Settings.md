@@ -55,17 +55,21 @@ __LDAP Host and LDAP Port__
 
 The IP address and LDAP port of a domain controller on your system. 
 
-__LDAP Authentication Search Base__
-
-_Note: Only applicable when using an LDAP Connection for authentication._ The OU containing users when using LDAP authentication. Should be in the format ```ou=OU Name,dc=domain,dc=local```. 
-
-__LDAP Computer Search Base__
-
-The OU containing computers on your domain. This will be searched as part of the Active Directory Sync process to find old computers or compare the Inventory system with computers in AD. Should be in the format ```ou=OU Name,dc=domain,dc=local```. 
-
 __LDAP Username and LDAP Password__
 
 The username and password of a user to authenticate LDAP for computer listings. 
+
+__LDAP Authentication Search Base__
+
+_Note: Only applicable when using an LDAP Connection for authentication._ The OU containing users when using LDAP authentication. Should be in the <a href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ldap/distinguished-names">distinguished name</a> format `ou=OU Name,dc=domain,dc=local`. 
+
+__LDAP Computer Search Base__
+
+The OU containing computers on your domain. This will be searched as part of the Active Directory Sync process to find old computers or compare the Inventory system with computers in AD. Should be in the <a href="https://learn.microsoft.com/en-us/previous-versions/windows/desktop/ldap/distinguished-names">distinguished name</a> format `ou=OU Name,dc=domain,dc=local`. 
+
+__LDAP For Auto Location __
+
+Setting this to "yes" will attempt to set the location of a device utilizing the Location field of LDAP. This only works if the LDAP Computer Search Base is set, and the device is within that container. For more information on Auto Location see the [Locations](Locations) area. 
 
 ## Mail Settings
 
