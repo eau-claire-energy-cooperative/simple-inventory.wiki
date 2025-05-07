@@ -4,14 +4,14 @@ The update_inventory.ps1 script actually pulls the information from the computer
 
 You can download the script [from source](https://github.com/eau-claire-energy-cooperative/simple-inventory/blob/master/updater/inventory_updater.ps1) or on your installation it is available from the _Tools->Downloads_ area of the site. Name this script `inventory_updater.ps1` and put it somewhere on the Desktop of your Active Directory Server. 
 
-At default the script takes 2 parameters; the URL of the inventory site and the API authentication key. The authentication key is set on the settings pages and is "pass" by default (please change it!). There are other parameters to turn off various functions if you don't need them. 
+At default the script takes 2 parameters; the URL of the inventory site and the API authentication key. The authentication key is set on the settings pages and is "pass" by default (please change it!). It assumes a device type of __computer__ but you can set a different one if you want a different type associated with the devices. There are other parameters to turn off various functions if you don't need them. 
 
 ```
 # quick start, only url and apiauthkey are required, services and programs will be grabbed by default
 inventory_updater.ps1 -Url http://localhost/inventory -ApiAuthKey key
 
-# run with full options to turn off other features or enable debug
-inventory_updater.ps1 -Url http://localhost/inventory -ApiAuthKey key -CheckApplications "False" -CheckServices "False" -DebugLog $True
+# run with full options to turn off other features, change device type or enable debug
+inventory_updater.ps1 -Url http://localhost/inventory -ApiAuthKey key -CheckApplications "False" -CheckServices "False" -DeviceType "othertype" -DebugLog $True
 
 ```
 
