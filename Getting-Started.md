@@ -32,6 +32,6 @@ Next navigate to __Scheduled Tasks__. The most important one to setup initially 
 
 With the email task set up you can now test sending an email. Navigate to the Users area and click the Test Email button next to a user. This will send a test message to verify the email settings. 
 
-## Device Setup
+## Adding Devices
 
-With the basics working you can now set up additional [Locations](Locations) and [Device Types](Device-Types) to start recording your assets. 
+Now that the basics are working you can set up additional [Locations](Locations) and [Device Types](Device-Types) to start recording your assets. A basic _Computer_ device type is setup by default. Read over the [Devices](Devices) page for more details on creating assets and device administration. 
