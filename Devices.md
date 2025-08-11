@@ -26,6 +26,8 @@ The __Actions__ menu contains additional functions that can be performed on this
 
 From the __Actions__ menu a detailed history of all changes to this device can be viewed. This includes changes performed via the website, or from the API. For each entry a before and after snapshot is available to see the changed information. This information is limited to device specific attributes and does not include licenses or software information. 
 
+![alt text](https://github.com/eau-claire-energy-cooperative/simple-inventory/raw/master/screenshots/Device_History.PNG "Device History")
+
 ## Decommissioning
 
 From the __Actions__ menu of a device you can Decommission, or Delete, a device. While deleting simply removes the device and it's history, Decommissioning moves the device out of the active inventory but retains all it's attributes in a Read-Only state. This is useful for when you may need to keep history on a device but don't want to see it as an active inventory item. 
